@@ -1,35 +1,42 @@
+'use client';
+
+import { motion } from 'framer-motion';
+
 export default function Footer() {
   return (
-    <footer className="bg-slate-950 border-t border-slate-700 py-8 px-4">
-      <div className="max-w-6xl mx-auto text-center">
-        <p className="text-slate-400 mb-4">
-          © 2024 Ahmad Hassouneh. All rights reserved.
-        </p>
-        <div className="flex justify-center gap-6">
-          <a
-            href="https://github.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-slate-400 hover:text-blue-400 transition"
-          >
-            GitHub
-          </a>
-          <a
-            href="https://linkedin.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-slate-400 hover:text-blue-400 transition"
-          >
-            LinkedIn
-          </a>
-          <a
-            href="https://twitter.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-slate-400 hover:text-blue-400 transition"
-          >
-            Twitter
-          </a>
+    <footer className="py-10 px-6 bg-[#0a0a0f] border-t border-[#1e1e2e]">
+      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="flex items-center gap-2">
+          <span className="text-sm bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent font-bold">
+            AH.
+          </span>
+          <span className="text-slate-600 text-sm">
+            © {new Date().getFullYear()} Ahmad Hassouneh
+          </span>
+        </div>
+
+        <div className="flex items-center gap-6">
+          {[
+            { label: 'GitHub', href: 'https://github.com/ahass32' },
+            {
+              label: 'LinkedIn',
+              href: 'https://linkedin.com/in/ahmad-hassouneh',
+            },
+            { label: 'Email', href: 'mailto:a.hassouneh32@gmail.com' },
+          ].map((link) => (
+            <motion.a
+              key={link.label}
+              href={link.href}
+              target={link.href.startsWith('http') ? '_blank' : undefined}
+              rel={
+                link.href.startsWith('http') ? 'noopener noreferrer' : undefined
+              }
+              whileHover={{ y: -2 }}
+              className="text-slate-600 hover:text-slate-300 transition-colors text-sm"
+            >
+              {link.label}
+            </motion.a>
+          ))}
         </div>
       </div>
     </footer>
