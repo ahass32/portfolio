@@ -27,7 +27,7 @@ export default function CustomCursor() {
           target.closest('a') ||
           target.closest('button') ||
           target.closest('[role="button"]')
-        )
+        ),
       );
     };
 
@@ -63,12 +63,19 @@ export default function CustomCursor() {
       {/* Ring — follows with spring lag */}
       <motion.div
         className="fixed top-0 left-0 pointer-events-none z-9998 rounded-full border"
-        style={{ x: springX, y: springY, translateX: '-50%', translateY: '-50%' }}
+        style={{
+          x: springX,
+          y: springY,
+          translateX: '-50%',
+          translateY: '-50%',
+        }}
         animate={{
           width: hovering ? 52 : 36,
           height: hovering ? 52 : 36,
           opacity: visible ? 0.75 : 0,
-          borderColor: hovering ? 'rgba(124,58,237,0.9)' : 'rgba(167,139,250,0.45)',
+          borderColor: hovering
+            ? 'rgba(124,58,237,0.9)'
+            : 'rgba(167,139,250,0.45)',
         }}
         transition={{ duration: 0.2 }}
       />

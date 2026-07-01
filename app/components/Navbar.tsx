@@ -35,8 +35,10 @@ export default function Navbar() {
       const el = document.getElementById(id);
       if (!el) return null;
       const obs = new IntersectionObserver(
-        ([e]) => { if (e.isIntersecting) setActiveSection(id); },
-        { threshold: 0.3 }
+        ([e]) => {
+          if (e.isIntersecting) setActiveSection(id);
+        },
+        { threshold: 0.3 },
       );
       obs.observe(el);
       return obs;
@@ -78,7 +80,9 @@ export default function Navbar() {
               gap: 24,
               padding: '11px 14px 11px 22px',
               borderRadius: 18,
-              background: scrolled ? 'rgba(20,20,31,0.72)' : 'rgba(20,20,31,0.4)',
+              background: scrolled
+                ? 'rgba(20,20,31,0.72)'
+                : 'rgba(20,20,31,0.4)',
               backdropFilter: 'blur(18px) saturate(150%)',
               WebkitBackdropFilter: 'blur(18px) saturate(150%)',
               border: '1px solid rgba(255,255,255,0.08)',
@@ -118,13 +122,25 @@ export default function Navbar() {
                     fontWeight: 500,
                     fontSize: 14,
                     textDecoration: 'none',
-                    color: activeSection === link.href.slice(1) ? '#f0f0f5' : '#8888a2',
-                    background: activeSection === link.href.slice(1) ? 'rgba(139,92,246,0.12)' : 'transparent',
+                    color:
+                      activeSection === link.href.slice(1)
+                        ? '#f0f0f5'
+                        : '#8888a2',
+                    background:
+                      activeSection === link.href.slice(1)
+                        ? 'rgba(139,92,246,0.12)'
+                        : 'transparent',
                     border: `1px solid ${activeSection === link.href.slice(1) ? 'rgba(139,92,246,0.28)' : 'transparent'}`,
                     transition: 'all 0.2s',
                   }}
-                  onMouseEnter={e => { if (activeSection !== link.href.slice(1)) e.currentTarget.style.color = '#f0f0f5'; }}
-                  onMouseLeave={e => { if (activeSection !== link.href.slice(1)) e.currentTarget.style.color = '#8888a2'; }}
+                  onMouseEnter={(e) => {
+                    if (activeSection !== link.href.slice(1))
+                      e.currentTarget.style.color = '#f0f0f5';
+                  }}
+                  onMouseLeave={(e) => {
+                    if (activeSection !== link.href.slice(1))
+                      e.currentTarget.style.color = '#8888a2';
+                  }}
                 >
                   {link.label}
                 </a>
@@ -150,21 +166,50 @@ export default function Navbar() {
                 boxShadow: '0 6px 20px rgba(139,92,246,0.4)',
               }}
             >
-              <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#0d0d14', display: 'inline-block' }} />
+              <span
+                style={{
+                  width: 7,
+                  height: 7,
+                  borderRadius: '50%',
+                  background: '#0d0d14',
+                  display: 'inline-block',
+                }}
+              />
               Hire Me
             </motion.a>
 
             {/* Mobile toggle */}
             <button
-              onClick={() => setMenuOpen(o => !o)}
+              onClick={() => setMenuOpen((o) => !o)}
               className="md:hidden p-2"
-              style={{ color: '#9090a8', background: 'none', border: 'none', cursor: 'pointer' }}
+              style={{
+                color: '#9090a8',
+                background: 'none',
+                border: 'none',
+                cursor: 'pointer',
+              }}
             >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                {menuOpen
-                  ? <><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></>
-                  : <><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></>
-                }
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              >
+                {menuOpen ? (
+                  <>
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </>
+                ) : (
+                  <>
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                    <line x1="3" y1="18" x2="21" y2="18" />
+                  </>
+                )}
               </svg>
             </button>
           </div>
@@ -205,8 +250,14 @@ export default function Navbar() {
                   fontWeight: 500,
                   fontSize: 15,
                   textDecoration: 'none',
-                  color: activeSection === link.href.slice(1) ? '#f0f0f5' : '#8888a2',
-                  background: activeSection === link.href.slice(1) ? 'rgba(139,92,246,0.1)' : 'transparent',
+                  color:
+                    activeSection === link.href.slice(1)
+                      ? '#f0f0f5'
+                      : '#8888a2',
+                  background:
+                    activeSection === link.href.slice(1)
+                      ? 'rgba(139,92,246,0.1)'
+                      : 'transparent',
                 }}
               >
                 {link.label}
